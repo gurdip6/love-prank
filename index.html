@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hej älskling ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdce5, #f7b2c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      min-height: 520px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 28px 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 14px;
+      color: #222;
+      line-height: 1.3;
+    }
+
+    .subtext {
+      font-size: 1.05rem;
+      color: #666;
+      margin-bottom: 26px;
+      line-height: 1.5;
+    }
+
+    .buttons-area {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      margin-top: 10px;
+      border-radius: 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 16px 28px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      touch-action: manipulation;
+    }
+
+    #yes {
+      background: #1ea44a;
+      color: white;
+      position: absolute;
+      left: 50%;
+      top: 40px;
+      transform: translateX(-50%);
+      z-index: 2;
+      min-width: 140px;
+    }
+
+    #yes:hover {
+      transform: translateX(-50%) scale(1.08);
+    }
+
+    #no {
+      background: #e53935;
+      color: white;
+      position: absolute;
+      left: 50%;
+      top: 130px;
+      transform: translateX(-50%);
+      z-index: 3;
+      user-select: none;
+      min-width: 120px;
+      white-space: nowrap;
+    }
+
+    .love-title {
+      color: #e91e63;
+      font-size: 2.1rem;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .love-text {
+      font-size: 1.4rem;
+      color: #444;
+      margin: 10px 0;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .extra-text {
+      font-size: 1.05rem;
+      color: #666;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .love-img {
+      width: 320px;
+      max-width: 85%;
+      height: auto;
+      border-radius: 22px;
+      margin: 24px auto 12px;
+      display: block;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+      border: 4px solid white;
+    }
+
+    .hearts {
+      position: fixed;
+      bottom: -40px;
+      font-size: 24px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+        align-items: center;
+      }
+
+      .container {
+        min-height: 560px;
+        padding: 24px 16px;
+        border-radius: 22px;
+      }
+
+      h1 {
+        font-size: 1.55rem;
+      }
+
+      .subtext {
+        font-size: 0.98rem;
+      }
+
+      .buttons-area {
+        height: 340px;
+      }
+
+      button {
+        font-size: 1rem;
+        padding: 14px 22px;
+      }
+
+      #yes {
+        top: 34px;
+      }
+
+      #no {
+        top: 120px;
+      }
+
+      .love-title {
+        font-size: 1.7rem;
+      }
+
+      .love-text {
+        font-size: 1.15rem;
+      }
+
+      .extra-text {
+        font-size: 1rem;
+      }
+
+      .love-img {
+        width: 240px;
+        max-width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <h1>Hej älskling! ❤️<br>Kan jag träffa mina vänner idag?</h1>
+    <p class="subtext">
+      Tänk noga innan du svarar... detta är ett väldigt viktigt beslut 😇
+    </p>
+
+    <div class="buttons-area" id="buttonsArea">
+      <button id="yes">JA 💚</button>
+      <button id="no">NEJ 😈</button>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById("container");
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const buttonsArea = document.getElementById("buttonsArea");
+
+    const noTexts = [
+      "NEJ 😈",
+      "Tänk igen 😏",
+      "Fel svar 😂",
+      "Aj aj 😜",
+      "Inte den 😎",
+      "Näää 😆",
+      "Försök igen 💅"
+    ];
+
+    let yesScale = 1;
+
+    function setInitialNoPosition() {
+      noBtn.style.left = "50%";
+      noBtn.style.top = window.innerWidth <= 600 ? "120px" : "130px";
+      noBtn.style.transform = "translateX(-50%)";
+    }
+
+    function moveNoButton() {
+      if (!buttonsArea || !noBtn) return;
+
+      const areaWidth = buttonsArea.clientWidth;
+      const areaHeight = buttonsArea.clientHeight;
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = Math.max(10, areaWidth - btnWidth - 10);
+      const minY = 90;
+      const maxY = Math.max(minY, areaHeight - btnHeight - 10);
+
+      const randomX = Math.random() * maxX;
+      const randomY = minY + Math.random() * Math.max(0, maxY - minY);
+
+      noBtn.style.transform = "none";
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+      noBtn.textContent = noTexts[Math.floor(Math.random() * noTexts.length)];
+
+      yesScale = Math.min(yesScale + 0.08, 1.5);
+      yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
+    }
+
+    function isPointerCloseToNoButton(clientX, clientY) {
+      const rect = noBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const distance = Math.hypot(clientX - centerX, clientY - centerY);
+      return distance < 110;
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      if (!document.body.contains(noBtn)) return;
+      if (isPointerCloseToNoButton(e.clientX, e.clientY)) {
+        moveNoButton();
+      }
+    });
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!document.body.contains(noBtn)) return;
+        const touch = e.touches[0];
+        if (!touch) return;
+
+        if (isPointerCloseToNoButton(touch.clientX, touch.clientY)) {
+          moveNoButton();
+        }
+      },
+      { passive: true }
+    );
+
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      container.innerHTML = `
+        <h1 class="love-title">DU ÄR VÄRLDENS BÄSTA FRU ❤️</h1>
+        <p class="love-text">JAG ÄLSKAR DIG ASIA 💕</p>
+        <img src="asia.jpg" alt="Du och Asia" class="love-img">
+        <p class="love-text">Tack världens bästa fru &lt;3</p>
+        <p class="extra-text">
+          Du gör mitt liv finare varje dag 🥰<br>
+          Tack för att du är du.
+        </p>
+      `;
+
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.className = "hearts";
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+        heart.style.fontSize = 18 + Math.random() * 20 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6500);
+      }
+    });
+
+    window.addEventListener("load", setInitialNoPosition);
+    window.addEventListener("resize", setInitialNoPosition);
+  </script>
+</body>
+</html>
